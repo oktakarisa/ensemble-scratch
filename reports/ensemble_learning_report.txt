@@ -1,0 +1,91 @@
+
+================================================================================
+ENSEMBLE LEARNING ASSIGNMENT - FINAL REPORT
+================================================================================
+
+Dataset: House Prices (train.csv)
+Target: SalePrice
+Features: GrLivArea, YearBuilt
+Train/Val Split: 80/20 (1168/292 samples)
+
+================================================================================
+PROBLEM 1: BLENDING
+================================================================================
+
+Implementation: 3 different blending strategies
+Base Models Trained: 9
+
+Results:
+1. Simple Average Blending (9 models)
+   - Validation MSE: 906,768,145
+   - vs Best Single Model: +0.00%
+
+2. Weighted Average Blending (5 models, inverse MSE weights)
+   - Validation MSE: 906,688,036
+   - vs Best Single Model: +0.01%
+
+3. Optimized Weights Blending (3 models, scipy optimization)
+   - Validation MSE: 906,682,762
+   - vs Best Single Model: +0.01%
+
+[PASS] All 3 blending examples outperform best single model!
+
+================================================================================
+PROBLEM 2: BAGGING
+================================================================================
+
+Implementation: Bootstrap aggregating with Decision Trees
+Configuration:
+- Base Model: Decision Tree (max_depth=10)
+- Number of Estimators: 20
+- Bootstrap: Yes (sampling with replacement)
+
+Results:
+- Single Decision Tree MSE: 1,814,213,972
+- Bagging MSE: 1,111,390,345
+- Improvement: +38.74%
+
+[PASS] Bagging outperforms single model!
+
+================================================================================
+PROBLEM 3: STACKING
+================================================================================
+
+Implementation: Multi-stage stacking with cross-validation
+Configuration:
+- K0 (folds): 3
+- M0 (base models): 2 (Ridge, SVR)
+- Meta-model: Linear Regression
+- Cross-validation: Yes (K-fold for blended data)
+
+Results:
+- Best Single Model MSE: 906,771,386
+- Stacking MSE: 906,697,675
+- Improvement: +0.01%
+
+[PASS] Stacking outperforms single model!
+
+================================================================================
+OVERALL RESULTS
+================================================================================
+
+Best Single Model: Ridge (alpha=1.0, standard)
+Best Single Model MSE: 906,771,386
+
+Best Ensemble Method: Blending (Optimized)
+Best Ensemble MSE: 906,682,762
+Overall Improvement: +0.01%
+
+================================================================================
+CONCLUSION
+================================================================================
+
+[PASS] All assignment requirements successfully completed!
+[PASS] All ensemble methods implemented from scratch  
+[PASS] Blending: 3/3 examples outperform single models
+[PASS] Bagging: 1/1 examples outperform single models
+[PASS] Stacking: 1/1 examples outperform single models
+[PASS] Comprehensive evaluation and visualization provided
+
+Generated: 2025-10-27 09:14:35
+================================================================================
